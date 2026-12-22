@@ -91,32 +91,32 @@ const finishes = [
 
 const projects = [
   {
-    id:'overlook', before:'before.webp', src:'overlook.webp', title:['Overlook Driveway','Entrada panorámica'], place:'Golden', service:0, finish:0,
+    id:'overlook', before:'before.webp', src:'overlook.webp', title:['Overlook Driveway','Entrada panorámica'], place:'Charlotte', service:0, finish:0,
     story:['Long joint lines lead from the street to the cedar garage. A light broom texture gives the driveway a quiet, even grain.',
       'Las juntas largas conectan la calle con el garaje de cedro. Un escobillado ligero le da a la entrada una textura uniforme.']
   },
   {
-    id:'ridge-house', src:'view-0.webp', title:['Ridge House Patio','Patio en la sierra'], place:'Evergreen', service:1, finish:1,
+    id:'ridge-house', src:'view-0.webp', title:['Ridge House Patio','Patio en la sierra'], place:'Charlotte', service:1, finish:1,
     story:['Slate-patterned concrete wraps around a low fire pit. Wide clearance behind the seating keeps the path to the garden open.',
       'El concreto con patrón de pizarra rodea la fogata. Un paso amplio detrás de los asientos conecta el patio con el jardín.']
   },
   {
-    id:'juniper', src:'view-1.webp', title:['Juniper Steps','Escalones Juniper'], place:'Lakewood', service:2, finish:0,
+    id:'juniper', src:'view-1.webp', title:['Juniper Steps','Escalones Juniper'], place:'Charlotte', service:2, finish:0,
     story:['Deep landings break up the climb to the front door. The edges pick up the horizontal lines of the entry roof.',
       'Los descansos amplios dividen la subida a la puerta. Los bordes siguen las líneas horizontales del techo.']
   },
   {
-    id:'garden', src:'1.webp', title:['Garden Terrace','Terraza del jardín'], place:'Littleton', service:1, finish:1,
+    id:'garden', src:'1.webp', title:['Garden Terrace','Terraza del jardín'], place:'Charlotte', service:1, finish:1,
     story:['A curved patio edge follows the planting beds. The stamped pattern carries from the lounge area to the grill.',
       'El borde curvo del patio sigue la forma del jardín. El estampado se extiende desde la sala exterior hasta la parrilla.']
   },
   {
-    id:'pine-ridge', src:'3.webp', title:['Pine Ridge Foundation','Cimientos Pine Ridge'], place:'Conifer', service:3, finish:null,
+    id:'pine-ridge', src:'3.webp', title:['Pine Ridge Foundation','Cimientos Pine Ridge'], place:'Charlotte', service:3, finish:null,
     story:['Formed concrete walls outline a new mountain home. Stepped wall heights account for the changing grade of the site.',
       'Los muros de concreto delinean una casa nueva en la montaña. Los cambios de altura siguen la pendiente del terreno.']
   },
   {
-    id:'cedar', src:'0.webp', title:['Cedar Court Driveway','Entrada Cedar Court'], place:'Arvada', service:0, finish:0,
+    id:'cedar', src:'0.webp', title:['Cedar Court Driveway','Entrada Cedar Court'], place:'Charlotte', service:0, finish:0,
     story:['A gently curved approach opens to a two-car garage. The joint layout follows the turn and divides the apron into clean panels.',
       'Una curva suave da acceso al garaje doble. Las juntas siguen la curva y dividen el área en secciones uniformes.']
   }
@@ -228,7 +228,7 @@ function showSlide(n) {
   $('#current').textContent = String(slide + 1).padStart(2,'0');
   $('.track div').style.transform = `translateX(${slide * 100}%)`;
   $('#featured b').textContent = t(...projects[slide].title);
-  $('#featured small').textContent = projects[slide].place + ', CO';
+  $('#featured small').textContent = projects[slide].place + ', NC';
   $('#featured').setAttribute('aria-label', (projects[slide].before ? t('See before and after','Ver antes y después') : t('Open project','Abrir proyecto')) + ' · ' + t(...projects[slide].title));
 }
 $('.controls .prev').onclick = () => showSlide(slide-1);
@@ -319,7 +319,7 @@ function renderProjects() {
     `<button class="project" data-project="${i}" aria-haspopup="dialog">
       <img src="${p.src}" alt="" loading="lazy">
       ${p.before ? `<span class="compare-tag">${t('Before & after','Antes y después')}</span>` : ''}
-      <span><h3>${t(...p.title)}</h3><small>${p.place}, CO</small></span>
+      <span><h3>${t(...p.title)}</h3><small>${p.place}, NC</small></span>
       <span class="circle">${icon('expand')}</span>
     </button>`).join('');
   all('.project').forEach(b => b.onclick = () => openProject(Number(b.dataset.project)));
@@ -370,7 +370,7 @@ function openProject(i) {
     </div>
     <div class="detail-body">
       <div aria-live="polite">
-        <div class="eyebrow">${p.place}, CO</div>
+        <div class="eyebrow">${p.place}, NC</div>
         <h2 id="detail-title">${t(...p.title)}</h2><p>${t(...p.story)}</p>
       </div>
       <div class="project-actions">
