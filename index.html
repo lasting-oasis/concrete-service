@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<meta name=robots content=noindex>
+<title>Ridgeline Concrete | Denver, Colorado</title>
+<style>
+@font-face{font-family:Barlow;src:url(bold.ttf)}
+*{box-sizing:border-box}
+body{margin:0;color:#191a19;background:#f7f6f2;font:16px Arial,sans-serif;--gold:#ffb632}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:none;font:inherit;padding:0}
+header,section,footer{padding-inline:6.5%}
+header{position:relative;background:#222;color:white;isolation:isolate}
+#photo,header:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+header:after{content:'';background:linear-gradient(90deg,#101211db,transparent 90%),linear-gradient(#09090988,transparent 40%,#0005);z-index:-1}
+nav,.row,.brand,.btn,.phone,.controls,footer{display:flex;align-items:center;gap:22px}
+nav,footer,.row{justify-content:space-between}
+nav{height:94px;border-bottom:1px solid #fff4;font-size:14px;font-weight:bold}
+.brand{gap:9px;font:29px/.95 Barlow;letter-spacing:1px}
+.brand small{display:block;font:700 10px Arial;letter-spacing:5.4px;margin-top:6px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.brand svg{width:54px;height:48px;fill:var(--gold);stroke:none}
+#links{display:flex;gap:34px}
+#links a:hover,.phone:hover{color:var(--gold)}
+.phone{gap:9px}
+.phone svg{color:var(--gold)}
+.btn{display:inline-flex;background:var(--gold);color:#141414;font:bold 15px Arial;padding:18px 25px;border-radius:5px;gap:17px;justify-content:center}
+.btn:hover{background:#ffcb65}
+nav .btn{padding:14px 19px;font-size:14px}
+#menu{display:none}
+.hero{padding:clamp(80px,8vw,155px) 0 clamp(95px,9vw,175px)}
+label,.tag{font:bold 12px Arial;letter-spacing:2px;text-transform:uppercase}
+.tag{display:flex;align-items:center;gap:14px}
+.tag:before{content:'';width:42px;height:3px;background:var(--gold)}
+h1,h2,h3{font:clamp(62px,7.7vw,150px)/.94 Barlow;text-transform:uppercase;letter-spacing:-.02em;margin:22px 0}
+em{font-style:normal;color:var(--gold)}
+p{line-height:1.6;color:#575955}
+.hero p{max-width:505px;font-size:19px;color:#f5f5f4;margin:26px 0 32px}
+.ghost{background:#15151540;border:1px solid #fffb;color:white;margin-left:12px;padding:17px 25px}
+.ghost:hover{background:white;color:black}
+.controls{position:absolute;bottom:42px;right:6.5%;gap:12px;font-size:13px;font-weight:bold}
+.controls button,.close{width:46px;height:46px;border-radius:50%;border:1px solid #fff9;display:grid;place-items:center}
+.controls button:hover{background:#fff3}
+#count{margin-right:10px;letter-spacing:2px}
+section{padding-block:80px}
+h2{font-size:clamp(44px,4.6vw,90px);margin:15px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:white;padding:28px;text-align:left;border:1px solid #dddcd6;border-radius:6px}
+.card:hover{border-color:#de9410}
+.card svg{width:52px;height:52px;stroke-width:1.5}
+.card b{font-size:14px}
+h3{font-size:31px;margin-bottom:10px}
+#work,footer{background:#191a19;color:white}
+#work img{width:100%;display:block;border-radius:4px;transition:.25s}
+#work button:hover img{opacity:.8}
+#work button{text-align:left;font:24px Barlow}
+#about{display:grid;grid-template-columns:1fr 1fr;gap:8%}
+details{border-bottom:1px solid #ccc;padding:20px 0}
+summary{cursor:pointer;font-weight:bold}
+footer{padding-block:40px;flex-wrap:wrap}
+dialog{width:min(92%,480px);padding:32px;border:0;border-radius:8px}
+dialog::backdrop{background:#000b}
+.close{position:absolute;right:10px;top:10px;background:white;color:black;font-size:26px}
+dialog h2{font-size:40px;margin-bottom:20px}
+input,select,textarea{display:block;width:100%;padding:12px;margin:7px 0 16px;font:16px Arial;border:1px solid #bbb;border-radius:4px}
+#gallery{width:min(92%,75vh);padding:0}
+#gallery img{width:100%;display:block}
+#caption{padding:18px;font-size:20px}
+@media(max-width:1100px){nav .phone{display:none}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){
+#menu{display:block;font-size:26px}
+nav{height:76px;gap:12px}
+nav .btn{margin-left:auto;padding:12px;font-size:12px}
+nav .btn svg,#links{display:none}
+#links.open{display:grid;position:absolute;top:76px;background:#181818;padding:24px;width:87%;z-index:2;gap:22px}
+.brand{font-size:22px;gap:5px}.brand small{font-size:8px;letter-spacing:4px}.brand svg{width:36px}
+#photo{object-position:64% center}
+header:after{background:linear-gradient(90deg,#000b,#0003),linear-gradient(#0005,transparent,#0005)}
+h1{font-size:12vw}.hero p{font-size:17px}
+.tag{font-size:10px;letter-spacing:1.4px}
+.hero{padding:95px 0 125px}.hero .btn{padding:15px 13px;gap:6px;font-size:13px}.ghost{margin-left:4px}
+.controls{bottom:28px}.controls button{width:40px;height:40px}
+section{padding-block:54px}#about{display:block}.grid{gap:12px}
+}
+@media(max-width:540px){#services .grid{grid-template-columns:1fr}.card{padding:22px}.card svg{float:left;margin-right:15px}.card h3{margin:10px 0 25px}#work button{font-size:19px}.ghost svg{display:none}}
+</style>
+<body>
+<svg style="position:absolute;width:0;height:0"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="call" viewBox="0 0 24 24"><path d="M3 3h5l2 5-3 2q2 5 7 7l2-3 5 2v5C11 22 2 13 3 3Z"/></symbol>
+</defs></svg>
+<header id="home">
+<img id="photo" src="hero.webp" alt="Hand finishing a fresh concrete slab">
+<nav>
+<a class="brand" href="#home"><svg viewBox="0 0 60 46"><path d="M0 42 26 3l11 16-5 7-6-9L10 42zm17 0L39 10l21 32H49L39 26 28 42Z"/></svg><span>RIDGELINE<small>CONCRETE</small></span></a>
+<div id="links"><a href="#services">Services</a><a href="#work">Our Work</a><a href="#about">About Us</a><a href="#faq">FAQ</a></div>
+<div class="row"><a class="phone" href="tel:+13035550147"><svg><use href="#call"/></svg>(303) 555-0147</a><button class="btn quote">Free Estimate <svg><use href="#arrow"/></svg></button></div>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</nav>
+<div class="hero">
+<div class="tag">Denver, CO &amp; surrounding areas</div>
+<h1>Concrete work<br><em>built to last.</em></h1>
+<p>From driveways and patios to foundations, we pour and finish concrete for homes and businesses across the Denver metro area.</p>
+<button class="btn quote">Get a Free Estimate <svg><use href="#arrow"/></svg></button>
+<a class="btn ghost" href="#work">View Our Work <svg style="rotate:90deg"><use href="#arrow"/></svg></a>
+</div>
+<div class="controls"><span id="count" aria-live="polite">01 / 05</span><button aria-label="Previous photo"><svg style="rotate:180deg"><use href="#arrow"/></svg></button><button aria-label="Next photo"><svg><use href="#arrow"/></svg></button></div>
+</header>
+<section id="services"><div class="tag">What we do</div><h2>Our concrete services</h2><div class="grid"></div></section>
+<section id="work"><div class="tag">Our work</div><h2>Project gallery</h2><div class="grid"></div></section>
+<section id="about"><div><div class="tag">About Ridgeline</div><h2>From grade to finish</h2><p>We’re a Denver concrete crew working with homeowners and builders. On our first walk through your site, we check access, slope and drainage. Then we put the prep work, pour and cleanup in writing so you know what’s included.</p><button class="btn quote">Get a Free Estimate →</button></div>
+<div id="faq"><details open><summary>What happens during an estimate?</summary><p>We measure the site, discuss finishes and check whether existing concrete needs removal. You’ll get a written scope and price.</p></details>
+<details><summary>How soon can I use my driveway?</summary><p>Plan on at least seven days before parking a passenger car. Temperature, mix and vehicle weight can change that timing. We’ll confirm before you drive on it.</p></details>
+<details><summary>Which areas do you serve?</summary><p>Denver, Lakewood, Arvada, Aurora, Littleton and nearby Front Range communities.</p></details>
+<details><summary>Can you remove my old patio?</summary><p>Yes. We can include demolition, hauling and base preparation in the estimate.</p></details></div></section>
+<footer>© Ridgeline Concrete · Denver, CO <a href="tel:+13035550147">(303) 555-0147</a><a href="#home">Back to top ↑</a></footer>
+<dialog id="gallery"><button class="close" aria-label="Close">×</button><img id="large" alt=""><div id="caption"></div></dialog>
+<dialog id="estimate"><button class="close" aria-label="Close">×</button><h2>Free estimate</h2>
+<form><label>Project type<select id="type"></select></label><label>Your name<input required autocomplete="name"></label><label>Email<input required type="email" autocomplete="email"></label><label>Project details<textarea required placeholder="Location, approximate size and timing"></textarea></label><button class="btn">Preview request →</button><p>Sample form. Details stay on this device.</p></form><div id="review" hidden><p style="white-space:pre-wrap"></p><button class="btn">Edit request</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const services=[
+['Driveways','New and replacement driveways with a textured broom finish for traction.','M4 24V12L24 2l20 10v12M10 24V14h28v10M10 19h28M12 24 2 45h44L36 24ZM24 24v21M8 34h32','Broom-finished driveway'],
+['Patios','Stamped and smooth finishes shaped around your outdoor living space.','M2 17Q24 -7 46 17ZM24 5v30M14 17 24 5l10 12M6 28h10v10H6zM32 28h10v10H32zM2 44h44M6 38v6m36-6v6','Stamped patio'],
+['Steps & walks','Entry steps and walkways graded to move water away from your home.','M3 44V33h11V22h11V11h20v33ZM3 33h20V22h11V11M23 33v11M14 22h9','Concrete entry steps'],
+['Foundations','Formed walls, footings and slabs for garages, additions and new builds.','M3 17 24 6l21 11-21 11ZM3 17v15l21 11 21-11V17M24 28v15M10 17l14-7 14 7-14 7ZM10 17v4m28-4v4','Residential foundation']]
+services.forEach(([name,desc,path,title],i)=>{
+$('#services .grid').insertAdjacentHTML('beforeend',`<button class="card"><svg viewBox="0 0 48 48"><path d="${path}"/></svg><h3>${name}</h3><p>${desc}</p><b>Request estimate ↗</b></button>`)
+$('#work .grid').insertAdjacentHTML('beforeend',`<button><img loading="lazy" src="${['0.webp','1.webp','2.webp','3.webp'][i]}" alt="${title}">${name} ↗</button>`)
+$('#type').add(new Option(name))
+})
+$('#type').add(new Option('Other'))
+document.querySelectorAll('.quote,.card').forEach(b=>b.onclick=()=>{
+$('#type').selectedIndex=Math.max(0,[...document.querySelectorAll('.card')].indexOf(b))
+$('form').hidden=false;$('#review').hidden=true;$('#estimate').showModal()
+})
+$('form').onsubmit=e=>{
+e.preventDefault();$('#review p').textContent=[...$('form').elements].slice(0,4).map(el=>el.value).join('\n')+'\n\nDemo only. No request was sent.'
+$('form').hidden=true;$('#review').hidden=false
+}
+$('#review button').onclick=()=>{$('form').hidden=false;$('#review').hidden=true}
+document.querySelectorAll('#work button').forEach((b,i)=>b.onclick=()=>{
+$('#large').src=b.querySelector('img').src;$('#caption').textContent=services[i][3];$('#gallery').showModal()
+})
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.parentNode.close())
+let index=0
+const photos=[$('#photo'),...document.querySelectorAll('#work img')].map(img=>[img.src,img.alt])
+document.querySelectorAll('.controls button').forEach((b,i)=>b.onclick=()=>{
+index=(index+(i?1:4))%5
+;[$('#photo').src,$('#photo').alt]=photos[index]
+$('#count').textContent='0'+(index+1)+' / 05'
+})
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'))
+$('#links').onclick=()=>{if($('#links').classList.contains('open'))$('#menu').click()}
+</script>
+</body></html>
