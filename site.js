@@ -153,7 +153,6 @@ function setLanguage(lang) {
     b.querySelector('span').textContent = t('Español','English');
   });
   renderServices();
-  updateRotation();
   showSlide(slide);
   renderFinishes();
   renderWork();
@@ -219,7 +218,6 @@ function scrollHeader() { header.classList.toggle('solid', window.scrollY > 36);
 window.addEventListener('scroll', scrollHeader, {passive:true});
 scrollHeader();
 
-const rotation = $('#rotation');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reducedMotion.matches;
 let heroVisible = false;
@@ -233,22 +231,9 @@ function scheduleSlide() {
   }, 3000);
 }
 
-function updateRotation() {
-  const label = paused ? t('Play project previews','Reproducir proyectos') : t('Pause project previews','Pausar proyectos');
-  rotation.setAttribute('aria-label', label);
-  rotation.title = label;
-  rotation.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
-  $('#featured span').setAttribute('aria-live', paused ? 'polite' : 'off');
-  scheduleSlide();
-}
-
-rotation.onclick = () => {
-  paused = !paused;
-  updateRotation();
-};
 reducedMotion.addEventListener('change', () => {
   paused = reducedMotion.matches;
-  updateRotation();
+  scheduleSlide();
 });
 document.addEventListener('visibilitychange', scheduleSlide);
 all('dialog').forEach(dialog => dialog.addEventListener('close', scheduleSlide));
@@ -269,11 +254,7 @@ function showSlide(n) {
   $('.track div').style.transform = `translateX(${slide * 100}%)`;
   $('#featured b').textContent = t(...projects[slide].title);
   $('#featured small').textContent = projects[slide].place + ', NC';
-  $('#featured').setAttribute('aria-label', (projects[slide].before ? t('See before and after','Ver antes y después') : t('Open project','Abrir proyecto')) + ' · ' + t(...projects[slide].title));
 }
-$('.controls .prev').onclick = () => showSlide(slide-1);
-$('.controls .next').onclick = () => showSlide(slide+1);
-$('#featured').onclick = () => openProject(slide);
 
 function swipe(el, move) {
   let start;

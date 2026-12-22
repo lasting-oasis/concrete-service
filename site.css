@@ -29,8 +29,8 @@ svg{height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-lineca
 .block{padding-block:clamp(72px,7vw,132px)}
 .dark{background:var(--ink);color:white;position:relative;isolation:isolate}
 .dark p{color:#cbd0cd}
-.btn,.circle,.text-link,.actions,.brand,.heading,.hero-buttons,.controls,.counter,nav,#links,#links>div>button,
-#language,#footer-language,.eyebrow,.hero-bottom,#featured,.footer-row,.back,.phone,.bottom-cta,.notice,.exports{
+.btn,.circle,.text-link,.actions,.brand,.heading,.hero-buttons,.counter,nav,#links,#links>div>button,
+#language,#footer-language,.eyebrow,.hero-bottom,.footer-row,.back,.phone,.bottom-cta,.notice,.exports{
   display:flex;align-items:center
 }
 .btn,.circle{justify-content:center;flex-shrink:0}
@@ -44,7 +44,7 @@ svg{height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-lineca
 .btn.glass,.circle{background:#11171659;color:white;border:1px solid #ffffff8a;backdrop-filter:blur(9px)}
 .btn.glass{gap:12px}
 .btn.glass svg{width:18px}
-.btn.glass:hover,.circle:hover,#featured:hover .circle,.project:hover .circle{background:white;color:var(--ink)}
+.btn.glass:hover,.circle:hover,.project:hover .circle{background:white;color:var(--ink)}
 .btn.outline{background:none;border:1px solid var(--line)}
 .btn.outline:hover{border-color:var(--ink)}
 .circle{width:48px;height:48px;border-radius:50%}
@@ -112,15 +112,13 @@ h1 i{color:var(--sun);font-style:normal}
 .intro p{color:#fff;text-shadow:0 1px 6px #10161785;max-width:510px;font-size:clamp(18px,1.32vw,22px);line-height:1.52;margin:25px 0 33px;letter-spacing:-.01em;text-wrap:pretty}
 .hero-buttons{gap:14px}
 .hero-bottom{padding-bottom:40px;gap:10px}
-.controls{gap:12px}
-.counter{gap:16px;margin-left:16px;font-variant-numeric:tabular-nums;color:#ffffffcb;font-size:.9rem;font-weight:560}
+.counter{gap:16px;font-variant-numeric:tabular-nums;color:#ffffffcb;font-size:.9rem;font-weight:560}
 .counter b{color:white}
 .track{height:2px;width:114px;background:#ffffff5e}
 .track div{height:100%;width:33.3333%;background:var(--sun);transition:transform .42s ease}
-#featured{gap:18px;text-align:right;text-shadow:0 1px 8px #0005}
+#featured{margin-left:auto;text-align:right;text-shadow:0 1px 8px #0005}
 #featured small{font-weight:500;display:block;color:#f4f4f4;font-size:.87rem;margin-top:2px}
 #featured b{font-weight:650;letter-spacing:-.015em}
-#featured svg{width:19px}
 /* Services */
 #services{padding-top:clamp(56px,5vw,102px)}
 #service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.6vw,32px)}
@@ -324,10 +322,7 @@ input:disabled{opacity:.5}
   .hero-bottom{padding-bottom:25px}
   .circle{width:42px;height:42px}
   .counter{display:none}
-  .controls,#featured{gap:9px}
   #featured b,#featured small{font-size:.8rem}
-  #featured .circle{width:36px;height:36px}
-  #featured svg{width:16px}
   .split{grid-template-columns:1fr;gap:30px}
   .sample img{aspect-ratio:1.6}
   #swatches{margin:24px 0}
@@ -379,7 +374,6 @@ input:disabled{opacity:.5}
   .location{letter-spacing:.08em;font-size:.63rem}
   .hero-buttons .btn{padding-inline:8px;gap:6px;font-size:.8rem}
   .hero-buttons .glass svg,.exports svg,#types svg{display:none}
-  #featured .circle{display:none}
   .phone svg{display:none}
   .footer-row{font-size:.8rem}
   #swatches{gap:7px}

@@ -20,8 +20,6 @@
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 6v12M16 6v12"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5v14l12-7Z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
     <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -84,16 +82,8 @@
         </div>
       </div>
       <div class="hero-bottom">
-        <div class="controls">
-          <button class="circle prev" aria-label="Previous project" data-label="Proyecto anterior"><svg><use href="#i-arrow"/></svg></button>
-          <button class="circle" id="rotation" aria-label="Pause project previews"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
-          <button class="circle next" aria-label="Next project" data-label="Proyecto siguiente"><svg><use href="#i-arrow"/></svg></button>
-          <div class="counter"><b id="current">01</b><div class="track"><div></div></div>03</div>
-        </div>
-        <button id="featured" aria-haspopup="dialog">
-          <span><b>Sunset Driveway</b><small>Charlotte, NC</small></span>
-          <span class="circle"><svg><use href="#i-expand"/></svg></span>
-        </button>
+        <div class="counter"><b id="current">01</b><div class="track"><div></div></div>03</div>
+        <div id="featured"><b>Sunset Driveway</b><small>Charlotte, NC</small></div>
       </div>
     </div>
   </section>
