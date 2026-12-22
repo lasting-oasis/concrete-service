@@ -1,250 +1,229 @@
 <!doctype html>
-<html lang=en>
-<meta charset=utf-8>
-<meta name=viewport content="width=device-width, initial-scale=1">
-<meta name=robots content=noindex>
-<title>Ridgeline Concrete | Denver, Colorado</title>
-<style>
-@font-face{font-family:Barlow;src:url(bold.ttf)}
-*{box-sizing:border-box}
-body{margin:0;color:#191a19;background:#f7f6f2;font:16px Arial,sans-serif;--gold:#ffb632}
-a,button{color:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;font:inherit;padding:0}
-header,section,footer{padding-inline:6.5%}
-header{position:relative;background:#222;color:white;isolation:isolate}
-#photo,header:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-header:after{content:'';background:linear-gradient(90deg,#101211db,transparent 90%),linear-gradient(#09090988,transparent 40%,#0005);z-index:-1}
-nav,.row,.brand,.btn,.phone,.controls,footer{display:flex;align-items:center;gap:22px}
-nav,footer,.row{justify-content:space-between}
-nav{height:94px;border-bottom:1px solid #fff4;font-size:14px;font-weight:bold}
-.brand{gap:9px;font:29px/.95 Barlow;letter-spacing:1px}
-.brand small{display:block;font:700 10px Arial;letter-spacing:5.4px;margin-top:6px}
-svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-.brand svg{width:54px;height:48px;fill:var(--gold);stroke:none}
-#links{display:flex;gap:34px}
-#links a:hover,.phone:hover{color:var(--gold)}
-.phone{gap:9px}
-.phone svg{color:var(--gold)}
-.btn{display:inline-flex;background:var(--gold);color:#141414;font:bold 15px Arial;padding:18px 25px;border-radius:5px;gap:17px;justify-content:center}
-.btn:hover{background:#ffcb65}
-nav .btn{padding:14px 19px;font-size:14px}
-#menu{display:none}
-.hero{padding:clamp(80px,8vw,155px) 0 clamp(95px,9vw,175px)}
-label,.tag{font:bold 12px Arial;letter-spacing:2px;text-transform:uppercase}
-.tag{display:flex;align-items:center;gap:14px}
-.tag:before{content:'';width:42px;height:3px;background:var(--gold)}
-h1,h2,h3{font:clamp(62px,7.7vw,150px)/.94 Barlow;text-transform:uppercase;letter-spacing:-.02em;margin:22px 0}
-em{font-style:normal;color:var(--gold)}
-p{line-height:1.6;color:#575955}
-.hero p{max-width:505px;font-size:19px;color:#f5f5f4;margin:26px 0 32px}
-.ghost{background:#15151540;border:1px solid #fffb;color:white;margin-left:12px;padding:17px 25px}
-.ghost:hover{background:white;color:black}
-.controls{position:absolute;bottom:42px;right:6.5%;gap:12px;font-size:13px;font-weight:bold}
-.controls button,.close{width:46px;height:46px;border-radius:50%;border:1px solid #fff9;display:grid;place-items:center}
-.controls button:hover{background:#fff3}
-#count{margin-right:10px;letter-spacing:2px}
-section{padding-block:80px}
-h2{font-size:clamp(44px,4.6vw,90px);margin:15px 0 36px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:white;padding:28px;text-align:left;border:1px solid #dddcd6;border-radius:6px}
-.card:hover{border-color:#de9410}
-.card svg{width:52px;height:52px;stroke-width:1.5}
-.card b{font-size:14px}
-h3{font-size:31px;margin-bottom:10px}
-#work,footer{background:#191a19;color:white}
-#work img{width:100%;display:block;border-radius:4px;transition:.25s}
-#work button:hover img{opacity:.8}
-#work button{text-align:left;font:24px Barlow}
-#about{display:grid;grid-template-columns:1fr 1fr;gap:8%}
-details{border-bottom:1px solid #ccc;padding:20px 0}
-summary{cursor:pointer;font-weight:bold}
-footer{padding-block:40px;flex-wrap:wrap}
-dialog{width:min(92%,480px);padding:32px;border:0;border-radius:8px}
-dialog::backdrop{background:#000b}
-.close{position:absolute;right:10px;top:10px;background:white;color:black;font-size:26px}
-dialog h2{font-size:40px;margin-bottom:20px}
-input,select,textarea{display:block;width:100%;padding:12px;margin:7px 0 16px;font:16px Arial;border:1px solid #bbb;border-radius:4px}
-#gallery{width:min(92%,75vh);padding:0}
-#gallery img{width:100%;display:block}
-#caption{padding:18px;font-size:20px}
-@media(max-width:1100px){nav .phone{display:none}.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:800px){
-#menu{display:block;font-size:26px}
-nav{height:76px;gap:12px}
-nav .btn{margin-left:auto;padding:12px;font-size:12px}
-nav .btn svg,#links{display:none}
-#links.open{display:grid;position:absolute;top:76px;background:#181818;padding:24px;width:87%;z-index:2;gap:22px}
-.brand{font-size:22px;gap:5px}.brand small{font-size:8px;letter-spacing:4px}.brand svg{width:36px}
-#photo{object-position:64% center}
-header:after{background:linear-gradient(90deg,#000b,#0003),linear-gradient(#0005,transparent,#0005)}
-h1{font-size:12vw}.hero p{font-size:17px}
-.tag{font-size:10px;letter-spacing:1.4px}
-.hero{padding:95px 0 125px}.hero .btn{padding:15px 13px;gap:6px;font-size:13px}.ghost{margin-left:4px}
-.controls{bottom:28px}.controls button{width:40px;height:40px}
-section{padding-block:54px}#about{display:block}.grid{gap:12px}
-}
-@media(max-width:540px){#services .grid{grid-template-columns:1fr}.card{padding:22px}.card svg{float:left;margin-right:15px}.card h3{margin:10px 0 25px}#work button{font-size:19px}.ghost svg{display:none}}
-#language{border:1px solid #fff9;border-radius:5px;padding:10px;display:flex;align-items:center;gap:6px;font:bold 14px Arial}
-#language:hover{background:#fff2}
-#language svg{width:17px;height:17px}
-@media(max-width:1250px){nav .phone{display:none}}
-@media(max-width:960px){nav .btn{display:none}nav .row{margin-left:auto}}
-@media(max-width:380px){.hero .btn{padding:14px 8px}.hero .btn svg{display:none}}
-@media(max-width:540px){.card h3{font-size:25px}}
-</style>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#19211f">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Explore concrete driveways, patios, steps and foundations in Denver and the Front Range. Compare finishes and plan a sample project in English or Spanish.">
+  <meta property="og:title" content="Ridgeline Concrete | Denver, Colorado">
+  <meta property="og:description" content="A Colorado concrete portfolio and interactive project planner. View in English or Spanish.">
+  <meta property="og:image" content="https://lasting-oasis.github.io/concrete-service/overlook.webp">
+  <meta property="og:type" content="website">
+  <title>Ridgeline Concrete | Denver, Colorado</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="dm-sans.ttf" as="font" crossorigin>
+  <link rel="preload" href="overlook.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
 <body>
-<svg style="position:absolute;width:0;height:0"><defs>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-<symbol id="call" viewBox="0 0 24 24"><path d="M3 3h5l2 5-3 2q2 5 7 7l2-3 5 2v5C11 22 2 13 3 3Z"/></symbol>
-</defs></svg>
-<header id="home">
-<img id="photo" src="hero.webp" alt="Hand finishing a fresh concrete slab">
-<nav>
-<a class="brand" href="#home"><svg viewBox="0 0 60 46"><path d="M0 42 26 3l11 16-5 7-6-9L10 42zm17 0L39 10l21 32H49L39 26 28 42Z"/></svg><span>RIDGELINE<small>CONCRETE</small></span></a>
-<div id="links"><a href="#services">Services</a><a href="#work">Our Work</a><a href="#about">About Us</a><a href="#faq">FAQ</a></div>
-<div class="row"><button id="language" lang="es"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>Español</span></button><a class="phone" href="tel:+13035550147"><svg><use href="#call"/></svg>(303) 555-0147</a><button class="btn quote">Free Estimate <svg><use href="#arrow"/></svg></button></div>
-<button id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-</nav>
-<div class="hero">
-<div class="tag">Denver, CO &amp; surrounding areas</div>
-<h1>Concrete work<br><em>built to last.</em></h1>
-<p>From driveways and patios to foundations, we pour and finish concrete for homes and businesses across the Denver metro area.</p>
-<button class="btn quote">Get a Free Estimate <svg><use href="#arrow"/></svg></button>
-<a class="btn ghost" href="#work">View Our Work <svg style="rotate:90deg"><use href="#arrow"/></svg></a>
-</div>
-<div class="controls"><span id="count" aria-live="polite">01 / 05</span><button aria-label="Previous photo"><svg style="rotate:180deg"><use href="#arrow"/></svg></button><button aria-label="Next photo"><svg><use href="#arrow"/></svg></button></div>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 3h7v7M10 21H3v-7M3 9V3h6m12 12v6h-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M3 3h5l2 5-3 2q2 5 7 7l2-3 5 2v5C11 22 2 13 3 3Z"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 48 48"><path d="M4 24V12L24 2l20 10v12M10 24V14h28v10M10 19h28M12 24 2 45h44L36 24ZM24 24v21M8 34h32"/></symbol>
+    <symbol id="i-patio" viewBox="0 0 48 48"><path d="M2 17Q24 -7 46 17ZM24 5v32M14 17 24 5l10 12M4 25v12h12v-5H5M44 25v12H32v-5h11M2 44h44M6 38v6m36-6v6M14 38v6m20-6v6M17 27h14"/></symbol>
+    <symbol id="i-stairs" viewBox="0 0 48 48"><path d="M3 44V33h11V22h11V11h20v33ZM3 33h20V22h11V11M23 33v11M14 22h9M4 26V15L20 3v12"/></symbol>
+    <symbol id="i-base" viewBox="0 0 48 48"><path d="M3 17 24 6l21 11-21 11ZM3 17v15l21 11 21-11V17M24 28v15M10 17l14-7 14 7-14 7ZM10 17v4m28-4v4M12 22v8m24-8v8"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main" data-es="Saltar al contenido">Skip to content</a>
+<header id="header">
+  <nav class="wrap" aria-label="Main" data-label="Principal">
+    <a class="brand" href="#home"><img src="mark.svg" width="65" height="45" alt=""><span>RIDGELINE<small>CONCRETE</small></span></a>
+    <div id="links">
+      <div class="services-nav">
+        <button id="services-toggle" aria-expanded="false" aria-controls="services-menu"><span data-es="Servicios">Services</span><svg><use href="#i-down"/></svg></button>
+        <div id="services-menu" hidden>
+          <a href="#services"><span data-es="Todos los servicios">All services</span><svg><use href="#i-diagonal"/></svg></a>
+          <div id="quick-services"></div>
+        </div>
+      </div>
+      <a href="#work" data-es="Proyectos">Our Work</a>
+      <a href="#finishes" data-es="Acabados">Finishes</a>
+      <a href="#about" data-es="Nosotros">About Us</a>
+      <a href="#faq" data-es="Preguntas">FAQ</a>
+      <button class="btn estimate mobile-estimate"><span data-es="Cotización gratis">Free Estimate</span><svg><use href="#i-diagonal"/></svg></button>
+    </div>
+    <div class="actions">
+      <button id="language" lang="es"><svg><use href="#i-globe"/></svg><span>Español</span></button>
+      <button class="btn estimate"><span data-es="Cotización gratis">Free Estimate</span><svg><use href="#i-diagonal"/></svg></button>
+      <button id="menu" aria-label="Toggle menu" data-label="Abrir o cerrar menú" aria-controls="links" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </nav>
 </header>
-<section id="services"><div class="tag">What we do</div><h2>Our concrete services</h2><div class="grid"></div></section>
-<section id="work"><div class="tag">Our work</div><h2>Project gallery</h2><div class="grid"></div></section>
-<section id="about"><div><div class="tag">About Ridgeline</div><h2>From grade to finish</h2><p>We’re a Denver concrete crew working with homeowners and builders. On our first walk through your site, we check access, slope and drainage. Then we put the prep work, pour and cleanup in writing so you know what’s included.</p><button class="btn quote">Get a Free Estimate →</button></div>
-<div id="faq"><details open><summary>What happens during an estimate?</summary><p>We measure the site, discuss finishes and check whether existing concrete needs removal. You’ll get a written scope and price.</p></details>
-<details><summary>How soon can I use my driveway?</summary><p>Plan on at least seven days before parking a passenger car. Temperature, mix and vehicle weight can change that timing. We’ll confirm before you drive on it.</p></details>
-<details><summary>Which areas do you serve?</summary><p>Denver, Lakewood, Arvada, Aurora, Littleton and nearby Front Range communities.</p></details>
-<details><summary>Can you remove my old patio?</summary><p>Yes. We can include demolition, hauling and base preparation in the estimate.</p></details></div></section>
-<footer>© Ridgeline Concrete · Denver, CO <a href="tel:+13035550147">(303) 555-0147</a><a href="#home">Back to top ↑</a></footer>
-<dialog id="gallery"><button class="close" aria-label="Close">×</button><img id="large" alt=""><div id="caption"></div></dialog>
-<dialog id="estimate"><button class="close" aria-label="Close">×</button><h2>Free estimate</h2>
-<form><label>Project type<select id="type"></select></label><label>Your name<input required autocomplete="name"></label><label>Email<input required type="email" autocomplete="email"></label><label>Project details<textarea required placeholder="Location, approximate size and timing"></textarea></label><button class="btn">Preview request →</button><p>Sample form. Details stay on this device.</p></form><div id="review" hidden><p style="white-space:pre-wrap"></p><button class="btn">Edit request</button></div></dialog>
-<script>
-const $=s=>document.querySelector(s)
-const services=[
-['Driveways','New and replacement driveways with a textured broom finish for traction.','M4 24V12L24 2l20 10v12M10 24V14h28v10M10 19h28M12 24 2 45h44L36 24ZM24 24v21M8 34h32','Broom-finished driveway'],
-['Patios','Stamped and smooth finishes shaped around your outdoor living space.','M2 17Q24 -7 46 17ZM24 5v30M14 17 24 5l10 12M6 28h10v10H6zM32 28h10v10H32zM2 44h44M6 38v6m36-6v6','Stamped patio'],
-['Steps & walks','Entry steps and walkways graded to move water away from your home.','M3 44V33h11V22h11V11h20v33ZM3 33h20V22h11V11M23 33v11M14 22h9','Concrete entry steps'],
-['Foundations','Formed walls, footings and slabs for garages, additions and new builds.','M3 17 24 6l21 11-21 11ZM3 17v15l21 11 21-11V17M24 28v15M10 17l14-7 14 7-14 7ZM10 17v4m28-4v4','Residential foundation']]
-services.forEach(([name,desc,path,title],i)=>{
-$('#services .grid').insertAdjacentHTML('beforeend',`<button class="card"><svg viewBox="0 0 48 48"><path d="${path}"/></svg><h3>${name}</h3><p>${desc}</p><b>Request estimate ↗</b></button>`)
-$('#work .grid').insertAdjacentHTML('beforeend',`<button><img loading="lazy" src="${['0.webp','1.webp','2.webp','3.webp'][i]}" alt="${title}">${name} ↗</button>`)
-$('#type').add(new Option(name))
-})
-$('#type').add(new Option('Other'))
-document.querySelectorAll('.quote,.card').forEach(b=>b.onclick=()=>{
-$('#type').selectedIndex=Math.max(0,[...document.querySelectorAll('.card')].indexOf(b))
-$('form').hidden=false;$('#review').hidden=true;$('#estimate').showModal()
-})
-$('form').onsubmit=e=>{
-e.preventDefault();$('#review p').textContent=[...$('form').elements].slice(0,4).map(el=>el.value).join('\n')+'\n\n'+translate('Demo only. No request was sent.')
-$('form').hidden=true;$('#review').hidden=false
-}
-$('#review button').onclick=()=>{$('form').hidden=false;$('#review').hidden=true}
-document.querySelectorAll('#work button').forEach((b,i)=>b.onclick=()=>{
-$('#large').src=b.querySelector('img').src;$('#caption').textContent=translate(services[i][3]);$('#gallery').showModal()
-})
-document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.parentNode.close())
-let index=0
-const photos=[$('#photo'),...document.querySelectorAll('#work img')].map(img=>[img.src,img.alt])
-document.querySelectorAll('.controls button').forEach((b,i)=>b.onclick=()=>{
-index=(index+(i?1:4))%5
-;[$('#photo').src,$('#photo').alt]=photos[index]
-$('#photo').alt=translate(photos[index][1])
-$('#count').textContent='0'+(index+1)+' / 05'
-})
-$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'))
-$('#links').onclick=()=>{if($('#links').classList.contains('open'))$('#menu').click()}
-const spanish = {
-  "Services": "Servicios",
-  "Our Work": "Proyectos",
-  "About Us": "Nosotros",
-  "FAQ": "Preguntas",
-  "Free Estimate": "Cotización gratis",
-  "Denver, CO & surrounding areas": "Denver, CO y alrededores",
-  "Concrete work": "Concreto hecho",
-  "built to last.": "para durar.",
-  "From driveways and patios to foundations, we pour and finish concrete for homes and businesses across the Denver metro area.": "Desde entradas de vehículos y patios hasta cimientos, hacemos trabajos de concreto para hogares y negocios en toda el área metropolitana de Denver.",
-  "Get a Free Estimate": "Cotización gratis",
-  "View Our Work": "Ver proyectos",
-  "What we do": "Qué hacemos",
-  "Our concrete services": "Servicios de concreto",
-  "Our work": "Nuestro trabajo",
-  "Project gallery": "Galería de proyectos",
-  "About Ridgeline": "Sobre Ridgeline",
-  "From grade to finish": "Del terreno al acabado",
-  "We’re a Denver concrete crew working with homeowners and builders. On our first walk through your site, we check access, slope and drainage. Then we put the prep work, pour and cleanup in writing so you know what’s included.": "Somos un equipo de Denver especializado en concreto. Trabajamos con propietarios y constructores. En la primera visita revisamos el acceso, la pendiente y el drenaje. Detallamos por escrito la preparación, el colado y la limpieza para que sepas qué incluye el trabajo.",
-  "Get a Free Estimate →": "Pide una cotización gratis →",
-  "What happens during an estimate?": "¿Cómo preparan la cotización?",
-  "We measure the site, discuss finishes and check whether existing concrete needs removal. You’ll get a written scope and price.": "Medimos el área, revisamos contigo las opciones de acabado y vemos si hay que retirar el concreto existente. Te entregamos por escrito el alcance del trabajo y el precio.",
-  "How soon can I use my driveway?": "¿Cuándo puedo usar la entrada de mi casa?",
-  "Plan on at least seven days before parking a passenger car. Temperature, mix and vehicle weight can change that timing. We’ll confirm before you drive on it.": "Espera al menos siete días antes de estacionar un auto. El plazo puede variar según la temperatura, la mezcla y el peso del vehículo. Te confirmaremos cuándo puedes usar la entrada.",
-  "Which areas do you serve?": "¿Qué zonas atienden?",
-  "Denver, Lakewood, Arvada, Aurora, Littleton and nearby Front Range communities.": "Denver, Lakewood, Arvada, Aurora, Littleton y comunidades cercanas de la región de Front Range.",
-  "Can you remove my old patio?": "¿Pueden retirar mi patio viejo?",
-  "Yes. We can include demolition, hauling and base preparation in the estimate.": "Sí. Podemos incluir la demolición, el retiro de escombros y la preparación de la base en la cotización.",
-  "Back to top ↑": "Volver arriba ↑",
-  "Free estimate": "Cotización gratis",
-  "Project type": "Tipo de proyecto",
-  "Your name": "Tu nombre",
-  "Email": "Correo electrónico",
-  "Project details": "Detalles del proyecto",
-  "Preview request →": "Revisar solicitud →",
-  "Sample form. Details stay on this device.": "Formulario de ejemplo. Los datos se quedan en este dispositivo.",
-  "Edit request": "Editar solicitud",
-  "Driveways": "Entradas",
-  "New and replacement driveways with a textured broom finish for traction.": "Construimos y renovamos entradas de vehículos con acabado escobillado para mejorar la tracción.",
-  "Broom-finished driveway": "Entrada con acabado escobillado",
-  "Patios": "Patios",
-  "Stamped and smooth finishes shaped around your outdoor living space.": "Acabados estampados o lisos adaptados a tu espacio al aire libre.",
-  "Stamped patio": "Patio de concreto estampado",
-  "Steps & walks": "Escalones y senderos",
-  "Entry steps and walkways graded to move water away from your home.": "Escalones y caminos con la pendiente adecuada para alejar el agua de tu casa.",
-  "Concrete entry steps": "Escalones de concreto",
-  "Foundations": "Cimientos",
-  "Formed walls, footings and slabs for garages, additions and new builds.": "Muros, zapatas y losas para garajes, ampliaciones y construcciones nuevas.",
-  "Residential foundation": "Cimientos de una vivienda",
-  "Other": "Otro",
-  "Request estimate ↗": "Pedir cotización ↗",
-  "Toggle navigation": "Mostrar u ocultar menú",
-  "Previous photo": "Foto anterior",
-  "Next photo": "Foto siguiente",
-  "Close": "Cerrar",
-  "Location, approximate size and timing": "Ubicación, tamaño aproximado y fechas",
-  "Hand finishing a fresh concrete slab": "Acabado manual de una losa de concreto recién colada",
-  "Demo only. No request was sent.": "Demostración. No se envió ninguna solicitud."
-}
-const translate = text => document.documentElement.lang === 'es' ? spanish[text] ?? text : text
-const localized = []
-const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
-while (walker.nextNode()) {
-  const node = walker.currentNode
-  const original = node.data.trim()
-  if (Object.hasOwn(spanish, original)) localized.push(() => node.data = translate(original))
-}
-for (const attr of ['aria-label','placeholder','alt']) {
-  for (const el of document.querySelectorAll('['+attr+']')) {
-    const original = el.getAttribute(attr)
-    localized.push(() => el.setAttribute(attr, translate(original)))
-  }
-}
-function setLanguage(lang) {
-  document.documentElement.lang = lang
-  $('#language').lang = lang === 'es' ? 'en' : 'es'
-  $('#language span').textContent = lang === 'es' ? 'English' : 'Español'
-  localized.forEach(update => update())
-  $('#photo').alt = translate(photos[index][1])
-}
-$('#language').onclick = () => {
-  setLanguage($('#language').lang)
-  try { localStorage.setItem('ridgeline.language', document.documentElement.lang) } catch {}
-}
-try { if (localStorage.getItem('ridgeline.language') === 'es') setLanguage('es') } catch {}
-</script>
-</body></html>
+<main id="main">
+  <section id="home" aria-labelledby="headline">
+    <div class="stage">
+      <img src="overlook.webp" fetchpriority="high" class="active" alt="A broad concrete driveway at sunset in the Colorado foothills" data-alt="Entrada de concreto al atardecer en las montañas de Colorado">
+      <img src="view-0.webp" fetchpriority="low" alt="Stamped patio with a fire pit overlooking the mountains" data-alt="Patio de concreto estampado con fogata y vista a las montañas">
+      <img src="view-1.webp" fetchpriority="low" alt="Tiered concrete entrance steps framed by native grasses" data-alt="Escalones de concreto entre pastos nativos">
+    </div>
+    <div class="wrap lead">
+      <div class="intro">
+        <div class="eyebrow location"><svg><use href="#i-pin"/></svg><span data-es="Denver y la región de Front Range">Denver &amp; the Front Range</span></div>
+        <h1 id="headline"><span data-es="Concreto para">Concrete built</span><br><span data-es="Colorado">for Colorado</span><i>.</i></h1>
+        <p data-es="Entradas, patios, escalones y cimientos de concreto para hogares y negocios en el área de Denver.">Custom driveways, patios, steps, and foundations for homes and businesses across the Denver metro area.</p>
+        <div class="hero-buttons">
+          <button class="btn estimate"><span data-es="Cotización gratis">Get a Free Estimate</span><svg><use href="#i-diagonal"/></svg></button>
+          <a class="btn glass" href="#work"><svg><use href="#i-grid"/></svg><span data-es="Ver proyectos">View Our Work</span></a>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div class="controls">
+          <button class="circle prev" aria-label="Previous project" data-label="Proyecto anterior"><svg><use href="#i-arrow"/></svg></button>
+          <button class="circle next" aria-label="Next project" data-label="Proyecto siguiente"><svg><use href="#i-arrow"/></svg></button>
+          <div class="counter"><b id="current">01</b><div class="track"><div></div></div>03</div>
+        </div>
+        <button id="featured" aria-haspopup="dialog">
+          <span aria-live="polite" aria-atomic="true"><b>Overlook Driveway</b><small>Golden, CO</small></span>
+          <span class="circle"><svg><use href="#i-expand"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="services">
+    <div class="heading">
+      <div><div class="eyebrow" data-es="Qué hacemos">What we do</div>
+      <h2 data-es="Servicios de concreto">Concrete services</h2></div>
+      <a class="text-link" href="#finishes"><span data-es="Comparar acabados">Compare finishes</span><svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div id="service-grid"></div>
+  </section>
+  <section id="finishes" class="dark">
+    <div class="wrap block split">
+      <div class="finish-body">
+        <div class="eyebrow" data-es="Guía de materiales">Material guide</div>
+        <h2 data-es="Elige tu acabado">Find your finish</h2>
+        <div id="swatches" role="group" aria-label="Concrete finishes" data-label="Acabados de concreto"></div>
+        <div id="finish-info" aria-live="polite" aria-atomic="true"></div>
+        <button class="btn" id="apply-finish"><span data-es="Usar este acabado">Use This Finish</span><svg><use href="#i-diagonal"/></svg></button>
+      </div>
+      <figure class="sample"><img id="texture" loading="lazy" src="finish-0.webp" alt=""><figcaption></figcaption></figure>
+    </div>
+  </section>
+  <section class="wrap block" id="work">
+    <div class="heading">
+      <div><div class="eyebrow" data-es="Proyectos">Our work</div>
+      <h2 data-es="Galería de proyectos">Project gallery</h2></div>
+      <div id="filters" role="group" aria-label="Filter projects" data-label="Filtrar proyectos"></div>
+    </div>
+    <div id="projects"></div>
+  </section>
+  <section id="about">
+    <div class="wrap block split">
+      <img src="hero.webp" class="craft" alt="A finisher hand-troweling fresh concrete" data-alt="Un trabajador dando el acabado al concreto fresco con una llana" loading="lazy">
+      <div>
+        <div class="eyebrow" data-es="Sobre Ridgeline">About Ridgeline</div>
+        <h2 data-es="Desde la base hasta el acabado">From prep to pour</h2>
+        <p data-es="Somos un equipo de Denver que trabaja con propietarios y constructores. Antes de hablar de acabados, revisamos el suelo, el drenaje y el uso que tendrá la superficie.">We’re a Denver concrete crew working with homeowners and builders. Before we talk finishes, we look at the soil, where water goes, and what the surface needs to carry.</p>
+        <ol>
+          <li><h3 data-es="Visita al sitio">Walk the site</h3><p data-es="Medimos el área, revisamos el acceso y te damos un presupuesto por escrito.">We measure the footprint, check access, and give you a written scope and price.</p></li>
+          <li><h3 data-es="Preparación y colado">Prepare and pour</h3><p data-es="Preparamos la base y colocamos la cimbra y el refuerzo según el diseño del proyecto.">We prepare the base, set forms, and place reinforcement to match the project design.</p></li>
+          <li><h3 data-es="Acabado y cuidado">Finish and protect</h3><p data-es="Aplicamos la textura elegida y explicamos cómo cuidar el concreto y cuándo usarlo.">We apply your texture and leave you with curing instructions and a timeline for first use.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="wrap block">
+    <div><div class="eyebrow" data-es="Preguntas frecuentes">FAQ</div><h2 data-es="Antes de comenzar">Before you start</h2></div>
+    <div>
+      <details><summary data-es="¿Qué incluye una cotización gratuita?">What’s included in a free estimate?</summary><p data-es="En la visita revisamos medidas, acceso, drenaje, demolición y acabados. Recibes el alcance y el precio por escrito. La calculadora de este sitio solo ofrece ejemplos.">An on-site estimate covers measurements, access, drainage, removal, and finish options. You get the scope and price in writing. The planner on this site gives sample budgets only.</p></details>
+      <details><summary data-es="¿Qué zonas atienden?">Which areas do you serve?</summary><p data-es="Denver, Golden, Arvada, Aurora, Lakewood, Littleton y comunidades cercanas de la región de Front Range.">Denver, Golden, Arvada, Aurora, Lakewood, Littleton, and nearby Front Range communities.</p></details>
+      <details><summary data-es="¿Pueden retirar el concreto viejo?">Can you remove my old concrete?</summary><p data-es="Sí. Podemos incluir la demolición, el retiro de escombros y la preparación de la nueva base. Selecciona la opción de retiro en la calculadora.">Yes. We can include demolition, haul-away, and new base preparation. Select removal in the estimate planner to include it in your sample budget.</p></details>
+      <details><summary data-es="¿Cuándo puedo estacionar en mi entrada nueva?">When can I park on my new driveway?</summary><p data-es="Espera al menos siete días para estacionar un auto. El clima, la mezcla y el peso del vehículo influyen en el tiempo de espera. Confirma con el equipo antes de usar la entrada.">Allow at least seven days for a passenger car. Weather, mix design, and vehicle weight affect curing time, so confirm with your crew before driving on the slab.</p></details>
+      <details><summary data-es="¿Qué acabado conviene si hay nieve?">Which finish works well in snowy weather?</summary><p data-es="La textura del acabado escobillado ayuda a mejorar la tracción. El drenaje y la limpieza de la nieve también son importantes. Cualquier superficie puede ser resbaladiza con hielo.">A broom finish adds texture for traction. Good drainage and prompt snow removal matter too. Ice can make any concrete surface slippery.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="dark">
+  <div class="wrap">
+    <div class="bottom-cta"><h2 data-es="¿Qué tienes en mente?">What are you planning?</h2>
+      <button class="btn estimate"><span data-es="Cotización gratis">Get a Free Estimate</span><svg><use href="#i-diagonal"/></svg></button>
+    </div>
+    <div class="footer-row">
+      <a class="brand" href="#home"><img src="mark.svg" width="65" height="45" alt=""><span>RIDGELINE<small>CONCRETE</small></span></a>
+      <a href="tel:+13035550147" class="phone"><svg><use href="#i-phone"/></svg>(303) 555-0147</a>
+      <button id="footer-language" lang="es"><svg><use href="#i-globe"/></svg><span>Español</span></button>
+      <a class="back" href="#home"><span data-es="Volver arriba">Back to top</span><svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="notice"><span>© Ridgeline Concrete · Denver, CO</span><span data-es="Sitio de muestra con imágenes generadas y datos de contacto ficticios.">Demo site with generated imagery and fictional contact details.</span></div>
+  </div>
+</footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <button class="circle close" aria-label="Close" data-label="Cerrar" autofocus><svg><use href="#i-close"/></svg></button>
+  <div id="detail-content"></div>
+</dialog>
+<dialog id="estimate" aria-labelledby="plan-title">
+  <button class="circle close" aria-label="Close" data-label="Cerrar"><svg><use href="#i-close"/></svg></button>
+  <div class="plan-head">
+    <div class="eyebrow" data-es="Cotización gratuita">Free estimate</div>
+    <h2 id="plan-title" tabindex="-1"></h2>
+    <p data-es="Calcula un presupuesto de ejemplo y guarda tu plan. Esta demo no envía solicitudes.">Explore a sample budget and save your plan. This demo doesn’t send requests.</p>
+  </div>
+  <form id="planner">
+    <fieldset>
+      <legend data-es="Tipo de proyecto">Project type</legend>
+      <div id="types"></div>
+    </fieldset>
+    <div id="dimensions">
+      <div class="measure-row">
+        <label><span data-es="Largo (pies)">Length (ft)</span><input name="lengthFt" type="number" min="0.1" max="1000" step="any" inputmode="decimal" placeholder="20"></label>
+        <label><span data-es="Ancho (pies)">Width (ft)</span><input name="widthFt" type="number" min="0.1" max="1000" step="any" inputmode="decimal" placeholder="12"></label>
+      </div>
+      <label class="check"><input type="checkbox" name="unknown"><span data-es="Aún no tengo las medidas">I don’t know the dimensions yet</span></label>
+    </div>
+    <label id="finish-field"><span data-es="Acabado">Finish</span><select name="finish"></select></label>
+    <label class="check"><input type="checkbox" name="removal"><span data-es="Retirar el concreto existente">Remove existing concrete</span></label>
+    <div class="budget" aria-live="polite" aria-atomic="true"></div>
+    <label><span data-es="Notas del proyecto (opcional)">Project notes (optional)</span><textarea name="notes" rows="2" maxlength="1200" data-placeholder="Localidad, acceso, fechas o detalles" placeholder="Neighborhood, site access, timing, or details"></textarea></label>
+    <details class="contact">
+      <summary data-es="Agregar datos de contacto (opcional)">Add contact details (optional)</summary>
+      <label><span data-es="Tu nombre">Your name</span><input name="customer" autocomplete="name" maxlength="100"></label>
+      <label><span data-es="Correo electrónico">Email</span><input name="email" type="email" autocomplete="email" maxlength="200"></label>
+    </details>
+    <button class="btn" type="submit"><span data-es="Revisar mi plan">Review My Plan</span><svg><use href="#i-arrow"/></svg></button>
+  </form>
+  <div id="review" hidden>
+    <div class="budget"></div>
+    <div id="summary"></div>
+    <div class="exports">
+      <button class="btn" id="download"><svg><use href="#i-save"/></svg><span data-es="Descargar plan">Save Plan</span></button>
+      <button class="btn outline" id="copy"><svg><use href="#i-copy"/></svg><span data-es="Copiar">Copy</span></button>
+    </div>
+    <button class="print" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg><span data-es="Imprimir o guardar en PDF">Print or save as PDF</span></button>
+    <p id="copy-status" role="status"></p>
+    <button class="text-link" id="edit"><svg class="prev"><use href="#i-arrow"/></svg><span data-es="Editar mi plan">Edit My Plan</span></button>
+  </div>
+</dialog>
+<section id="print-plan" aria-hidden="true">
+  <div class="print-top">
+    <div class="brand"><img src="mark.svg" width="65" height="45" alt=""><span>RIDGELINE<small>CONCRETE</small></span></div>
+    <span id="date"></span>
+  </div>
+  <div class="print-cover">
+    <img alt="" id="print-image">
+    <div><div class="eyebrow" data-es="Plan de proyecto">Project plan</div>
+      <h2 id="print-service"></h2>
+      <p id="print-finish"></p>
+    </div>
+  </div>
+  <div class="budget"></div>
+  <div class="eyebrow" data-es="Detalles del proyecto">Project details</div>
+  <div id="print-details"></div>
+  <div class="print-note" data-es="Ejemplo de Ridgeline Concrete. Imágenes ilustrativas y precios de muestra. Este plan no es una cotización vinculante. No se ha enviado ninguna solicitud.">Ridgeline Concrete demo. Illustrative imagery and sample pricing. This plan is not a binding quote. No request was sent.</div>
+</section>
+</body>
+</html>
