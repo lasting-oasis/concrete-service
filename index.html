@@ -84,6 +84,13 @@ h1{font-size:12vw}.hero p{font-size:17px}
 section{padding-block:54px}#about{display:block}.grid{gap:12px}
 }
 @media(max-width:540px){#services .grid{grid-template-columns:1fr}.card{padding:22px}.card svg{float:left;margin-right:15px}.card h3{margin:10px 0 25px}#work button{font-size:19px}.ghost svg{display:none}}
+#language{border:1px solid #fff9;border-radius:5px;padding:10px;display:flex;align-items:center;gap:6px;font:bold 14px Arial}
+#language:hover{background:#fff2}
+#language svg{width:17px;height:17px}
+@media(max-width:1250px){nav .phone{display:none}}
+@media(max-width:960px){nav .btn{display:none}nav .row{margin-left:auto}}
+@media(max-width:380px){.hero .btn{padding:14px 8px}.hero .btn svg{display:none}}
+@media(max-width:540px){.card h3{font-size:25px}}
 </style>
 <body>
 <svg style="position:absolute;width:0;height:0"><defs>
@@ -95,7 +102,7 @@ section{padding-block:54px}#about{display:block}.grid{gap:12px}
 <nav>
 <a class="brand" href="#home"><svg viewBox="0 0 60 46"><path d="M0 42 26 3l11 16-5 7-6-9L10 42zm17 0L39 10l21 32H49L39 26 28 42Z"/></svg><span>RIDGELINE<small>CONCRETE</small></span></a>
 <div id="links"><a href="#services">Services</a><a href="#work">Our Work</a><a href="#about">About Us</a><a href="#faq">FAQ</a></div>
-<div class="row"><a class="phone" href="tel:+13035550147"><svg><use href="#call"/></svg>(303) 555-0147</a><button class="btn quote">Free Estimate <svg><use href="#arrow"/></svg></button></div>
+<div class="row"><button id="language" lang="es"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>Español</span></button><a class="phone" href="tel:+13035550147"><svg><use href="#call"/></svg>(303) 555-0147</a><button class="btn quote">Free Estimate <svg><use href="#arrow"/></svg></button></div>
 <button id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </nav>
 <div class="hero">
@@ -136,12 +143,12 @@ $('#type').selectedIndex=Math.max(0,[...document.querySelectorAll('.card')].inde
 $('form').hidden=false;$('#review').hidden=true;$('#estimate').showModal()
 })
 $('form').onsubmit=e=>{
-e.preventDefault();$('#review p').textContent=[...$('form').elements].slice(0,4).map(el=>el.value).join('\n')+'\n\nDemo only. No request was sent.'
+e.preventDefault();$('#review p').textContent=[...$('form').elements].slice(0,4).map(el=>el.value).join('\n')+'\n\n'+translate('Demo only. No request was sent.')
 $('form').hidden=true;$('#review').hidden=false
 }
 $('#review button').onclick=()=>{$('form').hidden=false;$('#review').hidden=true}
 document.querySelectorAll('#work button').forEach((b,i)=>b.onclick=()=>{
-$('#large').src=b.querySelector('img').src;$('#caption').textContent=services[i][3];$('#gallery').showModal()
+$('#large').src=b.querySelector('img').src;$('#caption').textContent=translate(services[i][3]);$('#gallery').showModal()
 })
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.parentNode.close())
 let index=0
@@ -149,9 +156,95 @@ const photos=[$('#photo'),...document.querySelectorAll('#work img')].map(img=>[i
 document.querySelectorAll('.controls button').forEach((b,i)=>b.onclick=()=>{
 index=(index+(i?1:4))%5
 ;[$('#photo').src,$('#photo').alt]=photos[index]
+$('#photo').alt=translate(photos[index][1])
 $('#count').textContent='0'+(index+1)+' / 05'
 })
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'))
 $('#links').onclick=()=>{if($('#links').classList.contains('open'))$('#menu').click()}
+const spanish = {
+  "Services": "Servicios",
+  "Our Work": "Proyectos",
+  "About Us": "Nosotros",
+  "FAQ": "Preguntas",
+  "Free Estimate": "Cotización gratis",
+  "Denver, CO & surrounding areas": "Denver, CO y alrededores",
+  "Concrete work": "Concreto hecho",
+  "built to last.": "para durar.",
+  "From driveways and patios to foundations, we pour and finish concrete for homes and businesses across the Denver metro area.": "Desde entradas de vehículos y patios hasta cimientos, hacemos trabajos de concreto para hogares y negocios en toda el área metropolitana de Denver.",
+  "Get a Free Estimate": "Cotización gratis",
+  "View Our Work": "Ver proyectos",
+  "What we do": "Qué hacemos",
+  "Our concrete services": "Servicios de concreto",
+  "Our work": "Nuestro trabajo",
+  "Project gallery": "Galería de proyectos",
+  "About Ridgeline": "Sobre Ridgeline",
+  "From grade to finish": "Del terreno al acabado",
+  "We’re a Denver concrete crew working with homeowners and builders. On our first walk through your site, we check access, slope and drainage. Then we put the prep work, pour and cleanup in writing so you know what’s included.": "Somos un equipo de Denver especializado en concreto. Trabajamos con propietarios y constructores. En la primera visita revisamos el acceso, la pendiente y el drenaje. Detallamos por escrito la preparación, el colado y la limpieza para que sepas qué incluye el trabajo.",
+  "Get a Free Estimate →": "Pide una cotización gratis →",
+  "What happens during an estimate?": "¿Cómo preparan la cotización?",
+  "We measure the site, discuss finishes and check whether existing concrete needs removal. You’ll get a written scope and price.": "Medimos el área, revisamos contigo las opciones de acabado y vemos si hay que retirar el concreto existente. Te entregamos por escrito el alcance del trabajo y el precio.",
+  "How soon can I use my driveway?": "¿Cuándo puedo usar la entrada de mi casa?",
+  "Plan on at least seven days before parking a passenger car. Temperature, mix and vehicle weight can change that timing. We’ll confirm before you drive on it.": "Espera al menos siete días antes de estacionar un auto. El plazo puede variar según la temperatura, la mezcla y el peso del vehículo. Te confirmaremos cuándo puedes usar la entrada.",
+  "Which areas do you serve?": "¿Qué zonas atienden?",
+  "Denver, Lakewood, Arvada, Aurora, Littleton and nearby Front Range communities.": "Denver, Lakewood, Arvada, Aurora, Littleton y comunidades cercanas de la región de Front Range.",
+  "Can you remove my old patio?": "¿Pueden retirar mi patio viejo?",
+  "Yes. We can include demolition, hauling and base preparation in the estimate.": "Sí. Podemos incluir la demolición, el retiro de escombros y la preparación de la base en la cotización.",
+  "Back to top ↑": "Volver arriba ↑",
+  "Free estimate": "Cotización gratis",
+  "Project type": "Tipo de proyecto",
+  "Your name": "Tu nombre",
+  "Email": "Correo electrónico",
+  "Project details": "Detalles del proyecto",
+  "Preview request →": "Revisar solicitud →",
+  "Sample form. Details stay on this device.": "Formulario de ejemplo. Los datos se quedan en este dispositivo.",
+  "Edit request": "Editar solicitud",
+  "Driveways": "Entradas",
+  "New and replacement driveways with a textured broom finish for traction.": "Construimos y renovamos entradas de vehículos con acabado escobillado para mejorar la tracción.",
+  "Broom-finished driveway": "Entrada con acabado escobillado",
+  "Patios": "Patios",
+  "Stamped and smooth finishes shaped around your outdoor living space.": "Acabados estampados o lisos adaptados a tu espacio al aire libre.",
+  "Stamped patio": "Patio de concreto estampado",
+  "Steps & walks": "Escalones y senderos",
+  "Entry steps and walkways graded to move water away from your home.": "Escalones y caminos con la pendiente adecuada para alejar el agua de tu casa.",
+  "Concrete entry steps": "Escalones de concreto",
+  "Foundations": "Cimientos",
+  "Formed walls, footings and slabs for garages, additions and new builds.": "Muros, zapatas y losas para garajes, ampliaciones y construcciones nuevas.",
+  "Residential foundation": "Cimientos de una vivienda",
+  "Other": "Otro",
+  "Request estimate ↗": "Pedir cotización ↗",
+  "Toggle navigation": "Mostrar u ocultar menú",
+  "Previous photo": "Foto anterior",
+  "Next photo": "Foto siguiente",
+  "Close": "Cerrar",
+  "Location, approximate size and timing": "Ubicación, tamaño aproximado y fechas",
+  "Hand finishing a fresh concrete slab": "Acabado manual de una losa de concreto recién colada",
+  "Demo only. No request was sent.": "Demostración. No se envió ninguna solicitud."
+}
+const translate = text => document.documentElement.lang === 'es' ? spanish[text] ?? text : text
+const localized = []
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+while (walker.nextNode()) {
+  const node = walker.currentNode
+  const original = node.data.trim()
+  if (Object.hasOwn(spanish, original)) localized.push(() => node.data = translate(original))
+}
+for (const attr of ['aria-label','placeholder','alt']) {
+  for (const el of document.querySelectorAll('['+attr+']')) {
+    const original = el.getAttribute(attr)
+    localized.push(() => el.setAttribute(attr, translate(original)))
+  }
+}
+function setLanguage(lang) {
+  document.documentElement.lang = lang
+  $('#language').lang = lang === 'es' ? 'en' : 'es'
+  $('#language span').textContent = lang === 'es' ? 'English' : 'Español'
+  localized.forEach(update => update())
+  $('#photo').alt = translate(photos[index][1])
+}
+$('#language').onclick = () => {
+  setLanguage($('#language').lang)
+  try { localStorage.setItem('ridgeline.language', document.documentElement.lang) } catch {}
+}
+try { if (localStorage.getItem('ridgeline.language') === 'es') setLanguage('es') } catch {}
 </script>
 </body></html>
