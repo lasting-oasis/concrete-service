@@ -72,7 +72,7 @@ nav{height:var(--nav);font-size:.95rem;letter-spacing:-.015em;font-weight:580;ga
 .brand{gap:10px;flex:none}
 .brand img{width:60px;height:auto}
 .brand span{font-weight:900;font-size:1.46rem;letter-spacing:.012em;line-height:.97}
-.brand small{display:block;font-size:.64rem;font-weight:690;letter-spacing:.48em;margin:6px 0 0 2px}
+.brand small{display:block;font-size:.64rem;font-weight:690;letter-spacing:.72em;margin:6px 0 0 2px}
 #links{gap:clamp(20px,2.45vw,50px)}
 #links>a,#services-toggle,#language,#footer-language,.phone,.back{min-height:44px;gap:8px;display:flex;align-items:center}
 #links>a:hover,#services-toggle:hover,#language:hover,#footer-language:hover,.phone:hover,.back:hover{color:var(--sun)}

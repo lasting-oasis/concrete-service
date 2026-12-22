@@ -3,7 +3,7 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const localeKey = 'ridgeline.language';
+const localeKey = 'concrete-service.language';
 let language = 'en';
 try {
   if (localStorage.getItem(localeKey) === 'es') language = 'es';
@@ -517,7 +517,7 @@ form.onsubmit = e => {
   ].filter(Boolean);
   $('#summary').textContent = lines.join('\n');
   $('#review .budget').innerHTML = $('#planner .budget').innerHTML;
-  exportContent = ['Ridgeline Concrete · ' + t('Sample project plan','Plan de proyecto de ejemplo'), ...lines,
+  exportContent = ['Concrete Service · ' + t('Sample project plan','Plan de proyecto de ejemplo'), ...lines,
     '', measure, message, note, '', $('.plan-head p').textContent].filter(v => v !== undefined).join('\n');
   $('#date').textContent = new Date().toLocaleDateString(t('en-US','es-US'), {dateStyle:'long'});
   $('#print-image').src = getService() + '.webp';
@@ -534,7 +534,7 @@ $('#download').onclick = () => {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = t('Ridgeline-project-plan.txt','Ridgeline-plan-de-proyecto.txt');
+  link.download = t('Concrete-Service-project-plan.txt','Concrete-Service-plan-de-proyecto.txt');
   link.click();
   setTimeout(() => URL.revokeObjectURL(url),60000);
 };

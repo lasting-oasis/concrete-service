@@ -1,4 +1,4 @@
-# Ridgeline Concrete
+# Concrete Service
 
 Bilingual static concept for a fictional Denver concrete contractor. Open [the demo](https://lasting-oasis.github.io/concrete-service/), [the Spanish version](https://lasting-oasis.github.io/concrete-service/?lang=es), or [the illustrated driveway comparison](https://lasting-oasis.github.io/concrete-service/?lang=en&project=overlook).
 
