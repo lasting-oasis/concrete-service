@@ -91,12 +91,12 @@ const finishes = [
 
 const projects = [
   {
-    id:'overlook', before:'before.webp', src:'overlook.webp', title:['Overlook Driveway','Entrada panorámica'], place:'Charlotte', service:0, finish:0,
+    id:'overlook', before:'before.webp', src:'overlook.webp', title:['Sunset Driveway','Entrada al atardecer'], place:'Charlotte', service:0, finish:0,
     story:['Long joint lines lead from the street to the cedar garage. A light broom texture gives the driveway a quiet, even grain.',
       'Las juntas largas conectan la calle con el garaje de cedro. Un escobillado ligero le da a la entrada una textura uniforme.']
   },
   {
-    id:'ridge-house', src:'view-0.webp', title:['Ridge House Patio','Patio en la sierra'], place:'Charlotte', service:1, finish:1,
+    id:'ridge-house', src:'view-0.webp', title:['Fire Pit Patio','Patio con fogata'], place:'Charlotte', service:1, finish:1,
     story:['Slate-patterned concrete wraps around a low fire pit. Wide clearance behind the seating keeps the path to the garden open.',
       'El concreto con patrón de pizarra rodea la fogata. Un paso amplio detrás de los asientos conecta el patio con el jardín.']
   },
@@ -111,9 +111,9 @@ const projects = [
       'El borde curvo del patio sigue la forma del jardín. El estampado se extiende desde la sala exterior hasta la parrilla.']
   },
   {
-    id:'pine-ridge', src:'3.webp', title:['Pine Ridge Foundation','Cimientos Pine Ridge'], place:'Charlotte', service:3, finish:null,
-    story:['Formed concrete walls outline a new mountain home. Stepped wall heights account for the changing grade of the site.',
-      'Los muros de concreto delinean una casa nueva en la montaña. Los cambios de altura siguen la pendiente del terreno.']
+    id:'pine-ridge', src:'3.webp', title:['Home Foundation','Cimientos de vivienda'], place:'Charlotte', service:3, finish:null,
+    story:['Concrete foundation walls follow the footprint of a new home in Charlotte. The walls step down with the slope of the lot.',
+      'Los muros de cimentación delimitan una nueva vivienda en Charlotte. Su altura cambia con la pendiente del terreno.']
   },
   {
     id:'cedar', src:'0.webp', title:['Cedar Court Driveway','Entrada Cedar Court'], place:'Charlotte', service:0, finish:0,
@@ -153,6 +153,7 @@ function setLanguage(lang) {
     b.querySelector('span').textContent = t('Español','English');
   });
   renderServices();
+  updateRotation();
   showSlide(slide);
   renderFinishes();
   renderWork();
@@ -218,6 +219,44 @@ function scrollHeader() { header.classList.toggle('solid', window.scrollY > 36);
 window.addEventListener('scroll', scrollHeader, {passive:true});
 scrollHeader();
 
+const rotation = $('#rotation');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = reducedMotion.matches;
+let heroVisible = false;
+let slideTimer;
+
+function scheduleSlide() {
+  clearTimeout(slideTimer);
+  if (paused || document.hidden || !heroVisible || detail.open || estimate.open) return;
+  slideTimer = setTimeout(() => {
+    if (!detail.open && !estimate.open) showSlide(slide + 1);
+  }, 3000);
+}
+
+function updateRotation() {
+  const label = paused ? t('Play project previews','Reproducir proyectos') : t('Pause project previews','Pausar proyectos');
+  rotation.setAttribute('aria-label', label);
+  rotation.title = label;
+  rotation.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
+  $('#featured span').setAttribute('aria-live', paused ? 'polite' : 'off');
+  scheduleSlide();
+}
+
+rotation.onclick = () => {
+  paused = !paused;
+  updateRotation();
+};
+reducedMotion.addEventListener('change', () => {
+  paused = reducedMotion.matches;
+  updateRotation();
+});
+document.addEventListener('visibilitychange', scheduleSlide);
+all('dialog').forEach(dialog => dialog.addEventListener('close', scheduleSlide));
+new IntersectionObserver(([entry]) => {
+  heroVisible = entry.isIntersecting;
+  scheduleSlide();
+}).observe($('#home'));
+
 function showSlide(n) {
   const slides = all('.stage img');
   slide = (n + slides.length) % slides.length;
@@ -225,6 +264,7 @@ function showSlide(n) {
     image.classList.toggle('active', slide === i);
     image.setAttribute('aria-hidden',String(slide !== i));
   });
+  scheduleSlide();
   $('#current').textContent = String(slide + 1).padStart(2,'0');
   $('.track div').style.transform = `translateX(${slide * 100}%)`;
   $('#featured b').textContent = t(...projects[slide].title);

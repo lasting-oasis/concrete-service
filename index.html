@@ -10,7 +10,7 @@
   <meta property="og:description" content="A Charlotte concrete portfolio and interactive project planner. View in English or Spanish.">
   <meta property="og:image" content="https://lasting-oasis.github.io/concrete-service/overlook.webp">
   <meta property="og:type" content="website">
-  <title>Concrete Service | Charlotte, North Carolina</title>
+  <title data-es="Concrete Service | Charlotte, Carolina del Norte">Concrete Service | Charlotte, North Carolina</title>
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="dm-sans.ttf" as="font" crossorigin>
   <link rel="preload" href="overlook.webp" as="image" fetchpriority="high">
@@ -20,6 +20,8 @@
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
   <defs>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 6v12M16 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5v14l12-7Z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
     <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -68,14 +70,14 @@
   <section id="home" aria-labelledby="headline">
     <div class="stage">
       <img src="overlook.webp" fetchpriority="high" class="active" alt="A broad concrete driveway at sunset" data-alt="Entrada de concreto al atardecer">
-      <img src="view-0.webp" fetchpriority="low" alt="Stamped patio with a fire pit overlooking the mountains" data-alt="Patio de concreto estampado con fogata y vista a las montañas">
-      <img src="view-1.webp" fetchpriority="low" alt="Tiered concrete entrance steps framed by native grasses" data-alt="Escalones de concreto entre pastos nativos">
+      <img src="view-0.webp" fetchpriority="low" alt="Slate-patterned concrete patio with a fire pit and built-in seating" data-alt="Patio de concreto estampado con fogata y asientos integrados">
+      <img src="view-1.webp" fetchpriority="low" alt="Tiered concrete entrance steps framed by ornamental grasses" data-alt="Escalones de concreto entre pastos ornamentales">
     </div>
     <div class="wrap lead">
       <div class="intro">
         <div class="eyebrow location"><svg><use href="#i-pin"/></svg><span data-es="Charlotte, Carolina del Norte">Charlotte, North Carolina</span></div>
         <h1 id="headline"><span data-es="Concreto para">Concrete built</span><br><span data-es="Charlotte">for Charlotte</span><i>.</i></h1>
-        <p data-es="Entradas, patios, escalones y cimientos de concreto para hogares y negocios en el área de Charlotte.">Custom driveways, patios, steps, and foundations for homes and businesses across the Charlotte metro area.</p>
+        <p data-es="Construimos entradas, patios, escalones y cimientos de concreto para tu casa o negocio.">We build concrete driveways, patios, steps, and foundations for homes and businesses.</p>
         <div class="hero-buttons">
           <button class="btn estimate"><span data-es="Cotización gratis">Get a Free Estimate</span><svg><use href="#i-diagonal"/></svg></button>
           <a class="btn glass" href="#work"><svg><use href="#i-grid"/></svg><span data-es="Ver proyectos">View Our Work</span></a>
@@ -84,11 +86,12 @@
       <div class="hero-bottom">
         <div class="controls">
           <button class="circle prev" aria-label="Previous project" data-label="Proyecto anterior"><svg><use href="#i-arrow"/></svg></button>
+          <button class="circle" id="rotation" aria-label="Pause project previews"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
           <button class="circle next" aria-label="Next project" data-label="Proyecto siguiente"><svg><use href="#i-arrow"/></svg></button>
           <div class="counter"><b id="current">01</b><div class="track"><div></div></div>03</div>
         </div>
         <button id="featured" aria-haspopup="dialog">
-          <span aria-live="polite" aria-atomic="true"><b>Overlook Driveway</b><small>Charlotte, NC</small></span>
+          <span><b>Sunset Driveway</b><small>Charlotte, NC</small></span>
           <span class="circle"><svg><use href="#i-expand"/></svg></span>
         </button>
       </div>
@@ -141,10 +144,10 @@
     <div><div class="eyebrow" data-es="Preguntas frecuentes">FAQ</div><h2 data-es="Antes de comenzar">Before you start</h2></div>
     <div>
       <details><summary data-es="¿Qué incluye una cotización gratuita?">What’s included in a free estimate?</summary><p data-es="En la visita revisamos medidas, acceso, drenaje, demolición y acabados. Recibes el alcance y el precio por escrito. La calculadora de este sitio solo ofrece ejemplos.">An on-site estimate covers measurements, access, drainage, removal, and finish options. You get the scope and price in writing. The planner on this site gives sample budgets only.</p></details>
-      <details><summary data-es="¿Qué zonas atienden?">Which areas do you serve?</summary><p data-es="Atendemos proyectos en Charlotte, Carolina del Norte.">We serve Charlotte, North Carolina.</p></details>
+      <details><summary data-es="¿Qué zonas atienden?">Which areas do you serve?</summary><p data-es="Trabajamos en Charlotte, Carolina del Norte, y sus alrededores.">We serve Charlotte, North Carolina, and the surrounding area.</p></details>
       <details><summary data-es="¿Pueden retirar el concreto viejo?">Can you remove my old concrete?</summary><p data-es="Sí. Podemos incluir la demolición, el retiro de escombros y la preparación de la nueva base. Selecciona la opción de retiro en la calculadora.">Yes. We can include demolition, haul-away, and new base preparation. Select removal in the estimate planner to include it in your sample budget.</p></details>
       <details><summary data-es="¿Cuándo puedo estacionar en mi entrada nueva?">When can I park on my new driveway?</summary><p data-es="Espera al menos siete días para estacionar un auto. El clima, la mezcla y el peso del vehículo influyen en el tiempo de espera. Confirma con el equipo antes de usar la entrada.">Allow at least seven days for a passenger car. Weather, mix design, and vehicle weight affect curing time, so confirm with your crew before driving on the slab.</p></details>
-      <details><summary data-es="¿Qué acabado conviene si hay nieve?">Which finish works well in snowy weather?</summary><p data-es="La textura del acabado escobillado ayuda a mejorar la tracción. El drenaje y la limpieza de la nieve también son importantes. Cualquier superficie puede ser resbaladiza con hielo.">A broom finish adds texture for traction. Good drainage and prompt snow removal matter too. Ice can make any concrete surface slippery.</p></details>
+      <details><summary data-es="¿Qué acabado ofrece buena tracción cuando llueve?">Which finish gives good traction in the rain?</summary><p data-es="Para entradas, aceras y escalones recomendamos el acabado escobillado. Sus líneas finas mejoran la tracción cuando el concreto está mojado. También ajustamos la pendiente para evitar que se formen charcos.">We recommend a broom finish for driveways, walkways, and steps. Its fine grooves improve grip when the concrete is wet. We also slope the surface to help keep rainwater from pooling.</p></details>
     </div>
   </section>
 </main>
